@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Beyond Hospitality Brasil — Business Plan 2026–2030</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F4; --paper2:#F2EEE7; --panel:#FFFFFF; --line:#E4DED4;
+  --ink:#141414; --ink2:#514B41; --muted:#8B8375;
+  --gold:#B0895A; --gold-d:#8f6d43;
+  --teal:#0F3D3E; --teal-l:#2E6E6C;
+  --terra:#BB5A3C; --green:#2F7D5B; --red:#BE4A34;
+  --eb:#B0895A; --err:#BB5A3C; --eg:#0F3D3E; --rep:#A99E88;
+  --shadow:0 18px 50px -22px rgba(30,22,10,.28);
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+.logo{display:block;line-height:0}
+.logo svg{width:100%;height:auto;display:block}
+
+/* ---------- Overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow-y:auto;
+  background:radial-gradient(120% 120% at 50% 8%,#fff 0%,var(--paper) 45%,var(--paper2) 100%);padding:24px}
+.overlay.hide{display:none}
+.gatecard{max-width:460px;width:100%;text-align:center}
+.gatelogo{width:230px;margin:0 auto 30px}
+.gatecard .eye{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-d);font-weight:600;margin-bottom:12px}
+.gatecard h1{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.12;margin-bottom:10px}
+.gatecard p{color:var(--ink2);font-size:14.5px;margin-bottom:26px;line-height:1.5}
+.pin{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+.pin input{width:58px;height:66px;text-align:center;font-family:var(--serif);font-size:28px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);color:var(--ink);outline:none;transition:.2s;-webkit-text-security:disc;text-security:disc}
+.pin input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,137,90,.18)}
+.gateerr{color:var(--red);font-size:13px;font-weight:600;min-height:20px;margin-bottom:6px;opacity:0;transition:.2s}
+.gateerr.on{opacity:1}
+.choose-wrap{max-width:1060px;width:100%;text-align:center}
+.choose-logo{width:150px;margin:0 auto 26px}
+.choose-wrap .eye{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-d);font-weight:600;margin-bottom:12px}
+.choose-wrap h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,42px);line-height:1.08;margin-bottom:10px}
+.choose-wrap .sub{color:var(--ink2);font-size:15px;margin-bottom:22px;max-width:64ch;margin-left:auto;margin-right:auto;line-height:1.55}
+.lang-choose{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:var(--panel);margin-bottom:30px}
+.lang-choose button{border:0;background:transparent;padding:9px 20px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:.2s}
+.lang-choose button.on{background:var(--ink);color:#fff}
+.sc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc-card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:26px 22px;cursor:pointer;text-align:left;transition:.22s;position:relative;box-shadow:var(--shadow)}
+.sc-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.sc-card.sel{border-color:var(--ink);box-shadow:0 22px 60px -20px rgba(30,22,10,.4)}
+.sc-card .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:100px;color:#fff;display:inline-block}
+.sc-card.adv .badge{background:var(--red)}.sc-card.base .badge{background:var(--teal)}.sc-card.fav .badge{background:var(--green)}
+.sc-card h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:16px 0 6px}
+.sc-card p{font-size:13px;color:var(--ink2);line-height:1.5;min-height:64px}
+.sc-card .ev{font-family:var(--serif);font-size:30px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sc-card .evl{font-size:11px;color:var(--muted);font-weight:600}
+.sc-card .rec{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--gold-d);text-transform:uppercase}
+.choose-go{margin-top:30px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;background:rgba(250,248,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);gap:16px}
+.topbar .brand-logo{width:112px}
+.topctl{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.sc-switch{display:flex;align-items:center;gap:10px}
+.sc-switch .scl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topseg{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:var(--panel)}
+.topseg button{border:0;background:transparent;padding:7px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:.2s;white-space:nowrap}
+.topseg button.on[data-sc="adv"]{background:var(--red);color:#fff}
+.topseg button.on[data-sc="base"]{background:var(--teal);color:#fff}
+.topseg button.on[data-sc="fav"]{background:var(--green);color:#fff}
+.langtog{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:var(--panel)}
+.langtog button{border:0;background:transparent;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans)}
+.langtog button.on{background:var(--ink);color:#fff}
+
+/* ---------- Slides ---------- */
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;padding:96px 5.5vw 82px;opacity:0;visibility:hidden;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s ease;overflow-y:auto;display:flex;flex-direction:column}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide::-webkit-scrollbar{width:8px}.slide::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-d);font-weight:600;margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,58px);line-height:1.03;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,36px);line-height:1.08;letter-spacing:-.01em;margin-bottom:4px}
+.lead{font-size:clamp(14px,1.25vw,17px);color:var(--ink2);max-width:64ch;line-height:1.62}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.section-head .sub-lead{font-size:14px;color:var(--ink2);max-width:60ch;margin-top:10px;line-height:1.55}
+
+#s-cover{justify-content:center}
+.cover-wrap{max-width:1000px}
+.cover-wrap h1{font-size:clamp(36px,5.6vw,74px)}
+.cover-rule{width:76px;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));margin:26px 0 22px;border-radius:3px}
+.cover-meta{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px}
+.cover-meta div{border-left:2px solid var(--line);padding-left:18px}
+.cover-meta .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover-meta .v{font-family:var(--serif);font-size:22px;margin-top:5px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.kpi.teal::before{background:var(--teal)}.kpi.green::before{background:var(--green)}.kpi.terra::before{background:var(--terra)}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:600;min-height:34px}
+.kpi .num{font-family:var(--serif);font-size:clamp(24px,2.5vw,36px);line-height:1;margin:14px 0 7px}
+.kpi .sub{font-size:12.5px;color:var(--ink2)}.kpi .sub.pos{color:var(--green)}.kpi .sub.neg{color:var(--red)}
+
+.bm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bm{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.bm .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:100px;align-self:flex-start}
+.bm h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:15px 0 6px;line-height:1.12}
+.bm p{font-size:12.5px;color:var(--ink2);line-height:1.55;flex:1}
+.bm .metric{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.bm .metric .mv{font-family:var(--serif);font-size:21px}.bm .metric .ml{font-size:11px;color:var(--muted);text-align:right}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+.chart-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.chart-host{flex:1;min-height:0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.legend .li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);font-weight:500}
+.legend .sw{width:12px;height:12px;border-radius:3px}
+.axis-note{font-size:11.5px;color:var(--muted)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .axlab{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+svg .vlab{fill:var(--ink2);font-size:10.5px;font-weight:600;font-family:var(--sans)}
+svg .slab{fill:#fff;font-size:9.5px;font-weight:600;font-family:var(--sans)}
+.zeroline{stroke:#cbc3b5;stroke-width:1.5}
+
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;padding:9px 16px;border-radius:100px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gold);color:var(--gold-d)}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.solid:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg{display:flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:var(--panel);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 15px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:.2s}
+.seg button.on{color:#fff}
+.seg button.on[data-sc="base"]{background:var(--teal)}.seg button.on[data-sc="adv"]{background:var(--red)}.seg button.on[data-sc="fav"]{background:var(--green)}
+.seg button.on[data-year]{background:var(--ink)}
+
+.sim-grid{display:grid;grid-template-columns:330px 1fr;gap:24px;flex:1;min-height:0}
+.sim-panel{display:flex;flex-direction:column;gap:16px}
+.slider-block label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}
+.slider-block label span{font-family:var(--serif);color:var(--gold-d);font-size:16px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;background:var(--paper2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid #fff;cursor:pointer}
+.rng-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px}
+.sim-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.sk .l{font-size:11px;color:var(--muted);font-weight:600}.sk .v{font-family:var(--serif);font-size:20px;margin-top:5px;transition:color .3s}
+.sim-right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.ev-hero{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.ev-hero .big{font-family:var(--serif);font-size:clamp(32px,4.5vw,54px);line-height:1;color:var(--teal)}
+.ev-delta{font-size:14px;font-weight:700;padding:5px 12px;border-radius:100px}
+.ev-delta.up{background:rgba(47,125,91,.12);color:var(--green)}.ev-delta.down{background:rgba(190,74,52,.12);color:var(--red)}
+
+.val-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;flex:1;min-height:0}
+.val-rows{display:flex;flex-direction:column}
+.vrow{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.vrow.tot{border-top:2px solid var(--ink);border-bottom:none;margin-top:6px;padding-top:15px}
+.vrow .rl{color:var(--ink2)}.vrow.tot .rl{color:var(--ink);font-weight:600}
+.vrow .rv{font-family:var(--serif);font-size:16px}.vrow.tot .rv{font-size:25px;color:var(--teal)}
+.mini-h{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+
+#s-close{justify-content:center}
+.ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;max-width:1000px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.ask .n{font-family:var(--serif);color:var(--gold);font-size:26px}.ask h4{font-size:15px;margin:10px 0 7px}.ask p{font-size:13px;color:var(--ink2);line-height:1.55}
+
+.nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:100px;padding:8px 10px;box-shadow:var(--shadow)}
+.nav .arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.2s;font-size:18px}
+.nav .arrow:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dots{display:flex;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.25s}
+.dot.on{background:var(--gold);width:20px;border-radius:100px}
+.pageno{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.progress{position:fixed;top:64px;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:49;transition:width .5s}
+.hint{position:fixed;bottom:22px;right:24px;font-size:11.5px;color:var(--muted);z-index:40}
+.grow-note{font-size:12px;color:var(--muted);margin-top:4px}
+.mob-hint{display:none;font-size:11px;color:var(--gold-d);font-weight:600;margin-bottom:8px}
+
+@media(max-width:1150px){.kpi-grid,.bm-grid{grid-template-columns:repeat(2,1fr)}.sim-grid,.val-grid{grid-template-columns:1fr}.ask-grid,.sc-cards{grid-template-columns:1fr}.sc-switch .scl{display:none}}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:760px){
+  .overlay{align-items:flex-start;padding:26px 16px 40px}
+  .gatelogo{width:186px;margin-bottom:24px}
+  .gatecard h1{font-size:24px}
+  .pin input{width:50px;height:60px;font-size:24px}
+  .choose-logo{width:120px}
+  .choose-wrap .sub{font-size:14px}
+  .topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 14px;gap:8px 10px}
+  .topbar .brand-logo{width:82px}
+  .topctl{gap:8px;flex:1;justify-content:flex-end}
+  .sc-switch{order:3;width:100%}
+  .topseg{width:100%}
+  .topseg button{flex:1;text-align:center;padding:9px 4px;font-size:11px;line-height:1.1}
+  .progress{display:none}
+  .hint{display:none}
+  .slide{padding:112px 16px 88px}
+  h1{font-size:clamp(25px,7vw,32px)}
+  h2{font-size:clamp(19px,5.6vw,25px)}
+  .cover-wrap h1{font-size:clamp(30px,9vw,40px)}
+  .lead{font-size:14.5px}
+  .section-head{margin-bottom:16px;gap:12px}
+  .section-head .sub-lead{font-size:13px;margin-top:8px}
+  .cover-meta{gap:18px 26px;margin-top:28px}
+  .cover-meta .v{font-size:19px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{padding:16px}
+  .kpi .lab{min-height:0;margin-bottom:2px}
+  .kpi .num{margin:8px 0 5px}
+  .bm-grid{grid-template-columns:1fr;gap:12px}
+  .bm p{min-height:0}
+  .panel{padding:16px 14px;border-radius:14px}
+  .chart-wrap{flex:none}
+  .chart-host{flex:none;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:inset -16px 0 14px -14px rgba(20,15,8,.14)}
+  .mob-hint{display:block}
+  .sim-grid{gap:16px}
+  .sim-kpis{grid-template-columns:1fr 1fr}
+  .val-grid{gap:16px}
+  .ask-grid{grid-template-columns:1fr;margin-top:20px}
+  .nav{gap:8px;padding:6px 8px;bottom:14px}
+  .nav .arrow{width:40px;height:40px}
+  .dots{display:none}
+  .seg button{padding:8px 12px}
+}
+@media(max-width:430px){ .kpi-grid{grid-template-columns:1fr} .sim-kpis{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- ========== PASSWORD GATE ========== -->
+<div class="overlay" id="gate">
+  <div class="gatecard">
+    <span class="logo brandmark gatelogo" aria-label="BEYOND"></span>
+    <div class="eye" data-i="gate-eye">Documento confidencial</div>
+    <h1 data-i="gate-h1">Business Plan 2026–2030</h1>
+    <p data-i="gate-p">Digite o código de acesso para abrir a apresentação.</p>
+    <div class="pin">
+      <input maxlength="1" inputmode="numeric" id="p0" autocomplete="off">
+      <input maxlength="1" inputmode="numeric" id="p1" autocomplete="off">
+      <input maxlength="1" inputmode="numeric" id="p2" autocomplete="off">
+      <input maxlength="1" inputmode="numeric" id="p3" autocomplete="off">
+    </div>
+    <div class="gateerr" id="gateErr" data-i="gate-err">Código incorreto. Tente novamente.</div>
+  </div>
+</div>
+
+<!-- ========== CHOOSER ========== -->
+<div class="overlay hide" id="chooser">
+  <div class="choose-wrap">
+    <span class="logo brandmark choose-logo" aria-label="BEYOND"></span>
+    <div class="eye" data-i="ch-eye">Preferências de abertura</div>
+    <h1 data-i="ch-h1">Idioma e cenário da apresentação</h1>
+    <p class="sub" data-i="ch-sub">Escolha o idioma e o cenário inicial. Você poderá trocar ambos a qualquer momento dentro do sistema.</p>
+    <div class="lang-choose" id="langChoose">
+      <button data-l="pt" class="on">Português</button><button data-l="en">English</button><button data-l="es">Español</button>
+    </div>
+    <div class="sc-cards" id="scCards"></div>
+    <div class="choose-go"><button class="btn solid" id="enterBtn" data-i="ch-enter">Entrar na apresentação →</button></div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="topbar" id="topbar" style="display:none">
+  <span class="logo brandmark brand-logo" aria-label="BEYOND"></span>
+  <div class="topctl">
+    <div class="sc-switch"><span class="scl" data-i="sclabel">Cenário</span>
+      <div class="topseg" id="topScSeg">
+        <button data-sc="adv" data-i="si-adv">Adverso</button>
+        <button data-sc="base" class="on" data-i="si-base">Base / Realista</button>
+        <button data-sc="fav" data-i="si-fav">Favorável</button>
+      </div>
+    </div>
+    <div class="langtog" id="topLang"><button data-l="pt" class="on">PT</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
+  </div>
+</div>
+
+<div class="deck">
+<div class="slides" id="slides">
+
+<!-- 1 COVER -->
+<section class="slide active" id="s-cover">
+  <div class="cover-wrap">
+    <div class="eyebrow" data-i="cov-eye">Business Plan · Confidencial</div>
+    <h1 data-i="cov-h1">Construindo a plataforma de hospitalidade e experiências de alto padrão do Brasil</h1>
+    <div class="cover-rule"></div>
+    <p class="lead" data-i="cov-lead">Um plano quinquenal para capturar o mercado brasileiro de eventos premium, camarotes e representação de grandes projetos — com disciplina de capital e um valor de empresa projetado superior a R$ 31 milhões.</p>
+    <div class="cover-meta">
+      <div><div class="k" data-i="cov-k1">Horizonte</div><div class="v">2026 – 2030</div></div>
+      <div><div class="k" data-i="cov-k2">Enterprise Value</div><div class="v" id="cov-ev">R$ 31,1 MM</div></div>
+      <div><div class="k" data-i="cov-k3">Break-even de caixa</div><div class="v" id="cov-be">2029</div></div>
+      <div><div class="k" data-i="cov-k4">Preparado para</div><div class="v" data-i="cov-k4v">Presidência Global · Beyond</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 THESIS -->
+<section class="slide" id="s-thesis">
+  <div class="section-head"><div><div class="eyebrow" data-i="th-eye">A tese em números</div>
+    <h2 data-i="th-h2">Um investimento em curva-J: caixa negativo controlado, retorno exponencial</h2>
+    <div class="sub-lead" data-i="th-note">Todos os indicadores recalculam conforme o cenário selecionado no topo da tela. O cenário Base/Realista segue as premissas de ocupação e ritmo de expansão da planilha.</div></div></div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+</section>
+
+<!-- 3 BUSINESS MODEL -->
+<section class="slide" id="s-model">
+  <div class="section-head"><div><div class="eyebrow" data-i="bm-eye">Modelo de negócio</div>
+    <h2 data-i="bm-h2">Quatro motores de receita, riscos descorrelacionados</h2>
+    <div class="sub-lead" data-i="bm-note">Projetos pontuais de alto ticket (EB, ERR) equilibrados por receita recorrente de camarotes fixos (EG) e comissões de representação. Valores por unidade conforme a aba PREMISSAS.</div></div></div>
+  <div class="bm-grid" id="bmGrid"></div>
+</section>
+
+<!-- 4 REVENUE BUILD -->
+<section class="slide" id="s-rev">
+  <div class="section-head"><div><div class="eyebrow" data-i="rv-eye">Formação de resultado</div>
+    <h2 data-i="rv-h2">Contribuição por linha, avançando período a período</h2></div>
+    <div class="controls"><button class="btn solid" id="playRev"><span>▶</span><span data-i="rv-play">Animar evolução</span></button></div></div>
+  <div class="panel chart-wrap">
+    <div class="legend" id="revLegend" style="margin-bottom:14px"></div>
+    <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+    <div id="revChart" class="chart-host"></div>
+    <div class="axis-note" style="margin-top:8px" data-i="rv-axis">Contribuição total por período (R$ MM) · Q1/26–Q4/27 trimestral, 2028–2030 anual · rótulo em cada segmento e no topo de cada barra.</div>
+  </div>
+</section>
+
+<!-- 5 WATERFALL -->
+<section class="slide" id="s-wf">
+  <div class="section-head"><div><div class="eyebrow" data-i="wf-eye">Da receita ao resultado</div>
+    <h2 data-i="wf-h2">Ponte de resultado: como a contribuição vira lucro</h2></div>
+    <div class="seg" id="wfYearSeg"></div></div>
+  <div class="panel chart-wrap">
+    <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+    <div id="wfChart" class="chart-host"></div>
+    <div class="axis-note" style="margin-top:8px" data-i="wf-axis">Contribuição total → OPEX → resultado operacional (NOPAT) → despesa financeira → resultado líquido · valores anuais em R$ mil.</div>
+  </div>
+</section>
+
+<!-- 6 CASH -->
+<section class="slide" id="s-cash">
+  <div class="section-head"><div><div class="eyebrow" data-i="ca-eye">Fluxo de caixa</div>
+    <h2 data-i="ca-h2">A curva-J: o vale de caixa e a virada de 2029</h2></div>
+    <div class="controls"><button class="btn solid" id="playCash"><span>▶</span><span data-i="ca-play">Traçar curva</span></button></div></div>
+  <div class="panel chart-wrap">
+    <div class="legend" style="margin-bottom:12px">
+      <span class="li"><span class="sw" style="background:var(--gold)"></span><span data-i="ca-l1">Fluxo de caixa livre do período</span></span>
+      <span class="li"><span class="sw" style="background:var(--teal);border-radius:50%"></span><span data-i="ca-l2">Caixa livre acumulado</span></span></div>
+    <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+    <div id="cashChart" class="chart-host"></div>
+    <div class="axis-note" style="margin-top:8px" data-i="ca-axis">Rótulo em cada barra e em cada ponto (R$ MM). Vale de caixa em Q3/27; acumulado torna-se positivo em 2029.</div>
+  </div>
+</section>
+
+<!-- 7 HEADCOUNT -->
+<section class="slide" id="s-hc">
+  <div class="section-head"><div><div class="eyebrow" data-i="hc-eye">Estrutura de pessoas</div>
+    <h2 data-i="hc-h2">Evolução do quadro: o time que executa o plano</h2>
+    <div class="sub-lead" data-i="hc-note">Crescimento gradual do quadro acompanhando a expansão do portfólio, chegando a 20 posições em 2029–2030. Contratos PJ; reajuste pelo IPCA (5,5% a.a.) a partir de 2027. Fonte: aba OPEX PESSOAL.</div></div></div>
+  <div class="panel chart-wrap">
+    <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+    <div id="hcChart" class="chart-host"></div>
+    <div class="axis-note" style="margin-top:8px" data-i="hc-axis">Nº de posições PJ (quadro planejado) por período · rótulo em cada ponto. A planilha modela o ramp em FTE médio; os valores são exibidos como posições inteiras.</div>
+  </div>
+</section>
+
+<!-- 8 CAPEX -->
+<section class="slide" id="s-capex">
+  <div class="section-head"><div><div class="eyebrow" data-i="cx-eye">Investimento</div>
+    <h2 data-i="cx-h2">CAPEX anual: onde o capital dos sócios é aplicado</h2>
+    <div class="sub-lead" data-i="cx-note">Consolidado por ano. O grosso do investimento vai para novos camarotes — o ativo que gera receita recorrente. Fonte: aba CAPEX e linha de investimento em camarotes (PROJEÇÕES).</div></div></div>
+  <div class="panel chart-wrap">
+    <div class="legend" id="capexLegend" style="margin-bottom:14px"></div>
+    <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+    <div id="capexChart" class="chart-host"></div>
+    <div class="axis-note" style="margin-top:8px" data-i="cx-axis">Barras empilhadas por ano (R$ mil) · acumulado do plano sob cada ano. Total: R$ 5,23 MM (R$ 4,72 MM em camarotes + R$ 0,51 MM pré-operacional/equipamentos).</div>
+  </div>
+</section>
+
+<!-- 9 SIMULATOR -->
+<section class="slide" id="s-sim">
+  <div class="section-head"><div><div class="eyebrow" data-i="si-eye">Simulador de cenários</div>
+    <h2 data-i="si-h2">Estresse o plano ao vivo — tudo recalcula</h2>
+    <div class="sub-lead" data-i="si-note">Use os cartões de cenário no topo ou ajuste finamente com os sliders abaixo. Fatores conforme os controles de cenário da aba PREMISSAS.</div></div></div>
+  <div class="sim-grid">
+    <div class="sim-panel">
+      <div class="panel"><div class="slider-block">
+        <label><span data-i="si-s1">Fator de lotação / conversão</span> <span id="lotVal">1,00×</span></label>
+        <input type="range" id="lotRange" min="0.5" max="1.3" step="0.01" value="1">
+        <div class="rng-scale"><span>0,50×</span><span data-i="si-s1b">ocupação dos projetos</span><span>1,30×</span></div></div></div>
+      <div class="panel"><div class="slider-block">
+        <label><span data-i="si-s2">Ritmo de expansão do portfólio</span> <span id="paceVal">1,00×</span></label>
+        <input type="range" id="paceRange" min="0.5" max="1.3" step="0.01" value="1">
+        <div class="rng-scale"><span>0,50×</span><span data-i="si-s2b">nº de eventos e camarotes</span><span>1,30×</span></div></div></div>
+      <div class="sim-kpis">
+        <div class="sk"><div class="l" data-i="si-k1">Resultado líquido 2030</div><div class="v" id="simNet"></div></div>
+        <div class="sk"><div class="l" data-i="si-k2">Caixa acum. 2030</div><div class="v" id="simCum"></div></div>
+        <div class="sk"><div class="l" data-i="si-k3">Vale de caixa</div><div class="v" id="simTrough"></div></div>
+        <div class="sk"><div class="l" data-i="si-k4">Break-even caixa</div><div class="v" id="simBE"></div></div></div>
+    </div>
+    <div class="sim-right">
+      <div class="panel"><div class="eyebrow" style="margin-bottom:8px" data-i="si-ev">Valor da empresa (DCF)</div>
+        <div class="ev-hero"><div class="big" id="simEV"></div><div class="ev-delta up" id="simEVdelta"></div></div>
+        <div class="grow-note" data-i="si-evn">WACC 15% · perpetuidade g 5,5% · data-base Q1/2026</div></div>
+      <div class="panel chart-wrap" style="flex:1">
+        <div class="mob-hint" data-i="mob-scroll">↔ deslize o gráfico para o lado</div>
+        <div id="simChart" class="chart-host"></div>
+        <div class="axis-note" style="margin-top:4px" data-i="si-axis">Resultado líquido por período no cenário selecionado (R$ MM) · rótulo em cada barra.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 VALUATION -->
+<section class="slide" id="s-val">
+  <div class="section-head"><div><div class="eyebrow" data-i="va-eye">Valuation · Fluxo de Caixa Descontado</div>
+    <h2 data-i="va-h2">Um valor sustentado por caixa recorrente, não por hipóteses</h2></div></div>
+  <div class="val-grid">
+    <div class="panel"><div class="eyebrow" style="margin-bottom:16px" data-i="va-comp">Composição do Enterprise Value</div>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div id="donut"></div>
+        <div style="flex:1;min-width:180px"><div class="legend" style="flex-direction:column;gap:14px;align-items:flex-start">
+          <span class="li"><span class="sw" style="background:var(--gold)"></span><span data-i="va-d1">VP dos fluxos projetados 2026–30</span></span>
+          <span class="li"><span class="sw" style="background:var(--teal)"></span><span data-i="va-d2">VP do valor terminal (perpetuidade)</span></span></div></div></div></div>
+    <div class="panel"><div class="eyebrow" style="margin-bottom:6px" data-i="va-bridge">Ponte de valor</div>
+      <div class="val-rows" id="valRows"></div></div>
+  </div>
+</section>
+
+<!-- 11 CLOSING -->
+<section class="slide" id="s-close">
+  <div style="max-width:1000px">
+    <div class="eyebrow" data-i="cl-eye">O pedido</div>
+    <h1 data-i="cl-h1">Um mercado de bilhões, uma janela de entrada, um time pronto para executar</h1>
+    <p class="lead" style="margin-top:18px" data-i="cl-lead">Com um aporte inicial disciplinado e a rede da Beyond, o Brasil torna-se um hub de hospitalidade premium com retorno de capital a partir de 2029 e valor de empresa acima de R$ 31 milhões.</p>
+    <div class="ask-grid">
+      <div class="ask"><div class="n">01</div><h4 data-i="cl-a1h">Capitalização</h4><p data-i="cl-a1p">R$ 660 mil de capital social + linha de mútuo dos sócios de até R$ 9,35 MM, liberada por marcos de projeto.</p></div>
+      <div class="ask"><div class="n">02</div><h4 data-i="cl-a2h">Chancela Beyond</h4><p data-i="cl-a2p">Uso da marca, padrões operacionais e rede internacional para acelerar credibilidade e originação de projetos.</p></div>
+      <div class="ask"><div class="n">03</div><h4 data-i="cl-a3h">Governança</h4><p data-i="cl-a3p">Reporte trimestral, gatilhos de investimento por desempenho e disciplina de caixa monitorada em tempo real.</p></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<div class="nav" id="nav" style="display:none">
+  <div class="arrow" id="prev">‹</div><div class="dots" id="dots"></div><div class="arrow" id="next">›</div>
+  <div class="pageno" id="pageno">01 / 11</div>
+</div>
+<div class="hint" id="hint" data-i="hint" style="display:none">← → navegar · L idioma</div>
+
+<script>
+/* ================= DATA (planilha, todas as abas) ================= */
+const P=['Q1/26','Q2/26','Q3/26','Q4/26','Q1/27','Q2/27','Q3/27','Q4/27','2028','2029','2030'];
+const D={
+  rep:[0,0,0,0,0,36735,36735,36735,146940,161634,183675],
+  EB :[26801.82,0,600000,240000,0,450000,600000,240000,1500000,1800000,1800000],
+  ERR:[0,0,0,0,0,800000,0,800000,2000000,1600000,2400000],
+  EG :[0,0,125000,250000,250000,350000,537500,662500,3900000,5150000,5900000],
+  opex:[-542927.98,0,-782952.65,-910033.5,-1098123.85,-1105342.6,-1135342.6,-1177254.3,-5284056.8,-5756423.8,-5878048.8],
+  juros:[0,0,0,-23964.46,-51643.17,-81014.10,-81014.10,-97806.89,-412593.58,-412593.58,-412593.58],
+  deprAdd:[0,0,20000,41625,41625,58843.75,88843.75,108843.75,635375,840250,961875],
+  capexPre:[0,-226500,-236000,0,-19500,0,0,0,-19500,-6500,0],
+  capexCam:[0,0,-400000,-400000,0,-320000,-600000,-400000,-1000000,-1000000,-600000],
+  capex:[0,-226500,-636000,-400000,-19500,-320000,-600000,-400000,-1019500,-1006500,-600000],
+  headcountRaw:[0,0,9.5,10,14,14,14,15,18,20,20]
+};
+D.headcount=D.headcountRaw.map(v=>Math.round(v)); // posições PJ inteiras (planilha modela FTE médio no ramp)
+const WACC=0.15,g=0.055,disc=[0.9325048082403138,0.8108737462959251,0.7051076054747175,0.6131370482388848,0.5331626506425087];
+const YEARQ=[[0,1,2,3],[4,5,6,7],[8],[9],[10]];
+const WFYEARS=[[2026,[0,1,2,3]],[2027,[4,5,6,7]],[2028,[8]],[2029,[9]],[2030,[10]]];
+
+function calc(lot,pace){
+  const f=lot*pace;
+  const parts={EB:D.EB.map(v=>v*f),ERR:D.ERR.map(v=>v*f),EG:D.EG.map(v=>v*f),rep:D.rep.slice()};
+  const ctot=P.map((_,i)=>D.rep[i]+parts.EB[i]+parts.ERR[i]+parts.EG[i]);
+  const nopat=P.map((_,i)=>ctot[i]+D.opex[i]);
+  const net=P.map((_,i)=>nopat[i]+D.juros[i]);
+  const fcf=P.map((_,i)=>nopat[i]+D.deprAdd[i]+D.capex[i]);
+  const cum=[];let s=0;fcf.forEach(v=>{s+=v;cum.push(s)});
+  const yFC=YEARQ.map(ix=>ix.reduce((a,i)=>a+fcf[i],0));
+  const pvArr=yFC.map((v,i)=>v*disc[i]);const pvSum=pvArr.reduce((a,b)=>a+b,0);
+  const term=fcf[10]*(1+g)/(WACC-g)*disc[4];const ev=pvSum+term;
+  const trough=Math.min(...cum);let be='—';for(let i=0;i<cum.length;i++){if(cum[i]>=0){be=P[i];break;}}
+  return {parts,ctot,nopat,net,fcf,cum,yFC,pvSum,term,ev,trough,be,net30:net[10],cum30:cum[10]};
+}
+const BASE=calc(1,1);
+let state={lot:1,pace:1,scenario:'base',chosen:'base'};
+const SCPRESET={adv:[0.75,1],base:[1,1],fav:[1.15,1]};
+
+/* ================= i18n ================= */
+const T={
+ pt:{brandloc:'Brasil',sclabel:'Cenário','mob-scroll':'↔ deslize o gráfico para o lado',
+  'gate-eye':'Documento confidencial','gate-h1':'Business Plan 2026–2030','gate-p':'Digite o código de acesso para abrir a apresentação.','gate-err':'Código incorreto. Tente novamente.',
+  'ch-eye':'Preferências de abertura','ch-h1':'Idioma e cenário da apresentação','ch-sub':'Escolha o idioma e o cenário inicial. Você poderá trocar ambos a qualquer momento dentro do sistema.','ch-enter':'Entrar na apresentação →',
+  'cov-eye':'Business Plan · Confidencial','cov-h1':'Construindo a plataforma de hospitalidade e experiências de alto padrão do Brasil',
+  'cov-lead':'Um plano quinquenal para capturar o mercado brasileiro de eventos premium, camarotes e representação de grandes projetos — com disciplina de capital e um valor de empresa projetado superior a R$ 31 milhões.',
+  'cov-k1':'Horizonte','cov-k2':'Enterprise Value','cov-k3':'Break-even de caixa','cov-k4':'Preparado para','cov-k4v':'Presidência Global · Beyond',
+  'th-eye':'A tese em números','th-h2':'Um investimento em curva-J: caixa negativo controlado, retorno exponencial',
+  'th-note':'Todos os indicadores recalculam conforme o cenário selecionado no topo da tela. O cenário Base/Realista segue as premissas de ocupação e ritmo de expansão da planilha.',
+  'bm-eye':'Modelo de negócio','bm-h2':'Quatro motores de receita, riscos descorrelacionados',
+  'bm-note':'Projetos pontuais de alto ticket (EB, ERR) equilibrados por receita recorrente de camarotes fixos (EG) e comissões de representação. Valores por unidade conforme a aba PREMISSAS.',
+  'rv-eye':'Formação de resultado','rv-h2':'Contribuição por linha, avançando período a período','rv-play':'Animar evolução',
+  'rv-axis':'Contribuição total por período (R$ MM) · Q1/26–Q4/27 trimestral, 2028–2030 anual · rótulo em cada segmento e no topo de cada barra.',
+  'wf-eye':'Da receita ao resultado','wf-h2':'Ponte de resultado: como a contribuição vira lucro',
+  'wf-axis':'Contribuição total → OPEX → resultado operacional (NOPAT) → despesa financeira → resultado líquido · valores anuais em R$ mil.',
+  'ca-eye':'Fluxo de caixa','ca-h2':'A curva-J: o vale de caixa e a virada de 2029','ca-play':'Traçar curva',
+  'ca-l1':'Fluxo de caixa livre do período','ca-l2':'Caixa livre acumulado','ca-axis':'Rótulo em cada barra e em cada ponto (R$ MM). Vale de caixa em Q3/27; acumulado torna-se positivo em 2029.',
+  'hc-eye':'Estrutura de pessoas','hc-h2':'Evolução do quadro: o time que executa o plano',
+  'hc-note':'Crescimento gradual do quadro acompanhando a expansão do portfólio, chegando a 20 posições em 2029–2030. Contratos PJ; reajuste pelo IPCA (5,5% a.a.) a partir de 2027. Fonte: aba OPEX PESSOAL.',
+  'hc-axis':'Nº de posições PJ (quadro planejado) por período · rótulo em cada ponto. A planilha modela o ramp em FTE médio; os valores são exibidos como posições inteiras.',
+  'cx-eye':'Investimento','cx-h2':'CAPEX anual: onde o capital dos sócios é aplicado',
+  'cx-note':'Consolidado por ano. O grosso do investimento vai para novos camarotes — o ativo que gera receita recorrente. Fonte: aba CAPEX e linha de investimento em camarotes (PROJEÇÕES).',
+  'cx-axis':'Barras empilhadas por ano (R$ mil) · acumulado do plano sob cada ano. Total: R$ 5,23 MM (R$ 4,72 MM em camarotes + R$ 0,51 MM pré-operacional/equipamentos).',
+  'si-eye':'Simulador de cenários','si-h2':'Estresse o plano ao vivo — tudo recalcula',
+  'si-note':'Use os cartões de cenário no topo ou ajuste finamente com os sliders abaixo. Fatores conforme os controles de cenário da aba PREMISSAS.',
+  'si-adv':'Adverso','si-base':'Base / Realista','si-fav':'Favorável',
+  'si-s1':'Fator de lotação / conversão','si-s1b':'ocupação dos projetos','si-s2':'Ritmo de expansão do portfólio','si-s2b':'nº de eventos e camarotes',
+  'si-k1':'Resultado líquido 2030','si-k2':'Caixa acum. 2030','si-k3':'Vale de caixa','si-k4':'Break-even caixa',
+  'si-ev':'Valor da empresa (DCF)','si-evn':'WACC 15% · perpetuidade g 5,5% · data-base Q1/2026','si-axis':'Resultado líquido por período no cenário selecionado (R$ MM) · rótulo em cada barra.',
+  'va-eye':'Valuation · Fluxo de Caixa Descontado','va-h2':'Um valor sustentado por caixa recorrente, não por hipóteses',
+  'va-comp':'Composição do Enterprise Value','va-d1':'VP dos fluxos projetados 2026–30','va-d2':'VP do valor terminal (perpetuidade)','va-bridge':'Ponte de valor',
+  'cl-eye':'O pedido','cl-h1':'Um mercado de bilhões, uma janela de entrada, um time pronto para executar',
+  'cl-lead':'Com um aporte inicial disciplinado e a rede da Beyond, o Brasil torna-se um hub de hospitalidade premium com retorno de capital a partir de 2029 e valor de empresa acima de R$ 31 milhões.',
+  'cl-a1h':'Capitalização','cl-a1p':'R$ 660 mil de capital social + linha de mútuo dos sócios de até R$ 9,35 MM, liberada por marcos de projeto.',
+  'cl-a2h':'Chancela Beyond','cl-a2p':'Uso da marca, padrões operacionais e rede internacional para acelerar credibilidade e originação de projetos.',
+  'cl-a3h':'Governança','cl-a3p':'Reporte trimestral, gatilhos de investimento por desempenho e disciplina de caixa monitorada em tempo real.',
+  'hint':'← → navegar · L idioma'},
+ en:{brandloc:'Brazil',sclabel:'Scenario','mob-scroll':'↔ swipe the chart sideways',
+  'gate-eye':'Confidential document','gate-h1':'Business Plan 2026–2030','gate-p':'Enter the access code to open the presentation.','gate-err':'Wrong code. Please try again.',
+  'ch-eye':'Opening preferences','ch-h1':'Presentation language and scenario','ch-sub':'Choose the language and the starting scenario. You can change both at any time inside the system.','ch-enter':'Enter the presentation →',
+  'cov-eye':'Business Plan · Confidential','cov-h1':'Building Brazil’s premium hospitality and live-experience platform',
+  'cov-lead':'A five-year plan to capture Brazil’s market for premium events, hospitality suites and representation of flagship projects — with capital discipline and a projected enterprise value above R$ 31 million.',
+  'cov-k1':'Horizon','cov-k2':'Enterprise Value','cov-k3':'Cash break-even','cov-k4':'Prepared for','cov-k4v':'Global Presidency · Beyond',
+  'th-eye':'The thesis in numbers','th-h2':'A J-curve investment: controlled cash drawdown, exponential return',
+  'th-note':'All indicators recompute with the scenario selected at the top of the screen. The Base/Realistic case follows the occupancy and portfolio-expansion assumptions in the model.',
+  'bm-eye':'Business model','bm-h2':'Four revenue engines, uncorrelated risk',
+  'bm-note':'High-ticket one-off projects (EB, ERR) balanced by recurring revenue from fixed suites (EG) and representation commissions. Per-unit values per the PREMISSAS tab.',
+  'rv-eye':'Result build-up','rv-h2':'Contribution by line, advancing period by period','rv-play':'Animate build-up',
+  'rv-axis':'Total contribution per period (R$ MM) · Q1/26–Q4/27 quarterly, 2028–2030 annual · label on each segment and atop each bar.',
+  'wf-eye':'From revenue to result','wf-h2':'Result bridge: how contribution becomes profit',
+  'wf-axis':'Total contribution → OPEX → operating result (NOPAT) → financial expense → net result · annual values in R$ thousand.',
+  'ca-eye':'Cash flow','ca-h2':'The J-curve: the cash trough and the 2029 turn','ca-play':'Trace curve',
+  'ca-l1':'Free cash flow of the period','ca-l2':'Cumulative free cash','ca-axis':'Label on every bar and every point (R$ MM). Cash trough in Q3/27; cumulative turns positive in 2029.',
+  'hc-eye':'People structure','hc-h2':'Head-count evolution: the team that executes the plan',
+  'hc-note':'Gradual team growth tracking portfolio expansion, reaching 20 positions in 2029–2030. PJ contracts; IPCA adjustment (5.5% p.a.) from 2027. Source: OPEX PESSOAL tab.',
+  'hc-axis':'# of PJ positions (planned team) per period · label on every point. The model ramps in average FTE; values are shown as whole positions.',
+  'cx-eye':'Investment','cx-h2':'Annual CAPEX: where the partners’ capital is deployed',
+  'cx-note':'Consolidated by year. The bulk of investment goes to new suites — the asset that generates recurring revenue. Source: CAPEX tab and the suite-investment line (PROJEÇÕES).',
+  'cx-axis':'Stacked bars per year (R$ thousand) · plan cumulative under each year. Total: R$ 5.23M (R$ 4.72M in suites + R$ 0.51M pre-operational/equipment).',
+  'si-eye':'Scenario simulator','si-h2':'Stress-test the plan live — everything recomputes',
+  'si-note':'Use the scenario buttons at the top or fine-tune with the sliders below. Factors per the scenario controls in the PREMISSAS tab.',
+  'si-adv':'Adverse','si-base':'Base / Realistic','si-fav':'Favorable',
+  'si-s1':'Occupancy / conversion factor','si-s1b':'project occupancy','si-s2':'Portfolio expansion pace','si-s2b':'# of events & suites',
+  'si-k1':'Net result 2030','si-k2':'Cum. cash 2030','si-k3':'Cash trough','si-k4':'Cash break-even',
+  'si-ev':'Enterprise value (DCF)','si-evn':'WACC 15% · perpetuity g 5.5% · base date Q1/2026','si-axis':'Net result per period under the selected scenario (R$ MM) · label on each bar.',
+  'va-eye':'Valuation · Discounted Cash Flow','va-h2':'Value backed by recurring cash, not by assumptions',
+  'va-comp':'Enterprise value composition','va-d1':'PV of projected flows 2026–30','va-d2':'PV of terminal value (perpetuity)','va-bridge':'Value bridge',
+  'cl-eye':'The ask','cl-h1':'A billion-real market, an entry window, a team ready to execute',
+  'cl-lead':'With a disciplined initial injection and Beyond’s network, Brazil becomes a premium hospitality hub returning capital from 2029 and worth more than R$ 31 million.',
+  'cl-a1h':'Capitalization','cl-a1p':'R$ 660k of share capital + a partners’ loan facility of up to R$ 9.35M, released against project milestones.',
+  'cl-a2h':'Beyond endorsement','cl-a2p':'Use of the brand, operating standards and international network to accelerate credibility and project origination.',
+  'cl-a3h':'Governance','cl-a3p':'Quarterly reporting, performance-gated investment triggers and cash discipline monitored in real time.',
+  'hint':'← → navigate · L language'},
+ es:{brandloc:'Brasil',sclabel:'Escenario','mob-scroll':'↔ desliza el gráfico hacia el lado',
+  'gate-eye':'Documento confidencial','gate-h1':'Business Plan 2026–2030','gate-p':'Ingrese el código de acceso para abrir la presentación.','gate-err':'Código incorrecto. Intente de nuevo.',
+  'ch-eye':'Preferencias de apertura','ch-h1':'Idioma y escenario de la presentación','ch-sub':'Elija el idioma y el escenario inicial. Podrá cambiar ambos en cualquier momento dentro del sistema.','ch-enter':'Entrar a la presentación →',
+  'cov-eye':'Business Plan · Confidencial','cov-h1':'Construyendo la plataforma de hospitalidad y experiencias premium de Brasil',
+  'cov-lead':'Un plan quinquenal para capturar el mercado brasileño de eventos premium, palcos y representación de grandes proyectos — con disciplina de capital y un valor de empresa proyectado superior a R$ 31 millones.',
+  'cov-k1':'Horizonte','cov-k2':'Enterprise Value','cov-k3':'Punto de equilibrio de caja','cov-k4':'Preparado para','cov-k4v':'Presidencia Global · Beyond',
+  'th-eye':'La tesis en números','th-h2':'Una inversión en curva-J: caja negativa controlada, retorno exponencial',
+  'th-note':'Todos los indicadores se recalculan según el escenario seleccionado en la parte superior. El escenario Base/Realista sigue las premisas de ocupación y ritmo de expansión de la planilla.',
+  'bm-eye':'Modelo de negocio','bm-h2':'Cuatro motores de ingresos, riesgos descorrelacionados',
+  'bm-note':'Proyectos puntuales de alto ticket (EB, ERR) equilibrados por ingresos recurrentes de palcos fijos (EG) y comisiones de representación. Valores por unidad según la pestaña PREMISSAS.',
+  'rv-eye':'Formación del resultado','rv-h2':'Contribución por línea, avanzando período a período','rv-play':'Animar evolución',
+  'rv-axis':'Contribución total por período (R$ MM) · Q1/26–Q4/27 trimestral, 2028–2030 anual · etiqueta en cada segmento y en la cima de cada barra.',
+  'wf-eye':'Del ingreso al resultado','wf-h2':'Puente de resultado: cómo la contribución se vuelve utilidad',
+  'wf-axis':'Contribución total → OPEX → resultado operativo (NOPAT) → gasto financiero → resultado neto · valores anuales en R$ mil.',
+  'ca-eye':'Flujo de caja','ca-h2':'La curva-J: el valle de caja y el giro de 2029','ca-play':'Trazar curva',
+  'ca-l1':'Flujo de caja libre del período','ca-l2':'Caja libre acumulada','ca-axis':'Etiqueta en cada barra y en cada punto (R$ MM). Valle de caja en Q3/27; el acumulado se vuelve positivo en 2029.',
+  'hc-eye':'Estructura de personas','hc-h2':'Evolución de la plantilla: el equipo que ejecuta el plan',
+  'hc-note':'Crecimiento gradual de la plantilla acompañando la expansión del portafolio, llegando a 20 posiciones en 2029–2030. Contratos PJ; ajuste por IPCA (5,5% anual) desde 2027. Fuente: pestaña OPEX PESSOAL.',
+  'hc-axis':'N.º de posiciones PJ (plantilla planificada) por período · etiqueta en cada punto. El modelo hace el ramp en FTE promedio; los valores se muestran como posiciones enteras.',
+  'cx-eye':'Inversión','cx-h2':'CAPEX anual: dónde se aplica el capital de los socios',
+  'cx-note':'Consolidado por año. El grueso de la inversión va a nuevos palcos — el activo que genera ingresos recurrentes. Fuente: pestaña CAPEX y la línea de inversión en palcos (PROJEÇÕES).',
+  'cx-axis':'Barras apiladas por año (R$ mil) · acumulado del plan bajo cada año. Total: R$ 5,23 MM (R$ 4,72 MM en palcos + R$ 0,51 MM preoperativo/equipos).',
+  'si-eye':'Simulador de escenarios','si-h2':'Estrese el plan en vivo — todo se recalcula',
+  'si-note':'Use los botones de escenario arriba o ajuste con precisión con los sliders. Factores según los controles de escenario de la pestaña PREMISSAS.',
+  'si-adv':'Adverso','si-base':'Base / Realista','si-fav':'Favorable',
+  'si-s1':'Factor de ocupación / conversión','si-s1b':'ocupación de proyectos','si-s2':'Ritmo de expansión del portafolio','si-s2b':'n.º de eventos y palcos',
+  'si-k1':'Resultado neto 2030','si-k2':'Caja acum. 2030','si-k3':'Valle de caja','si-k4':'Equilibrio de caja',
+  'si-ev':'Valor de la empresa (DCF)','si-evn':'WACC 15% · perpetuidad g 5,5% · fecha base Q1/2026','si-axis':'Resultado neto por período en el escenario seleccionado (R$ MM) · etiqueta en cada barra.',
+  'va-eye':'Valuation · Flujo de Caja Descontado','va-h2':'Un valor sostenido por caja recurrente, no por hipótesis',
+  'va-comp':'Composición del Enterprise Value','va-d1':'VP de los flujos proyectados 2026–30','va-d2':'VP del valor terminal (perpetuidad)','va-bridge':'Puente de valor',
+  'cl-eye':'La solicitud','cl-h1':'Un mercado de miles de millones, una ventana de entrada, un equipo listo para ejecutar',
+  'cl-lead':'Con un aporte inicial disciplinado y la red de Beyond, Brasil se convierte en un hub de hospitalidad premium que devuelve capital desde 2029 y con un valor de empresa superior a R$ 31 millones.',
+  'cl-a1h':'Capitalización','cl-a1p':'R$ 660 mil de capital social + línea de préstamo de los socios de hasta R$ 9,35 MM, liberada por hitos de proyecto.',
+  'cl-a2h':'Aval Beyond','cl-a2p':'Uso de la marca, estándares operativos y red internacional para acelerar credibilidad y originación de proyectos.',
+  'cl-a3h':'Gobernanza','cl-a3p':'Reporte trimestral, disparadores de inversión por desempeño y disciplina de caja monitoreada en tiempo real.',
+  'hint':'← → navegar · L idioma'}
+};
+let lang='pt';
+let MOBILE=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+
+/* ================= FORMAT (normaliza -0) ================= */
+const loc=()=>lang==='pt'?'pt-BR':lang==='es'?'es-ES':'en-US';
+function nz1(n){return Math.abs(Math.round(n*10)/10)===0?0:n;} // evita "-0,0"
+function fmtM(v){const s=nz1(v/1e6),neg=s<0;return (neg?'−':'')+'R$ '+Math.abs(s).toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1})+' MM';}
+function fmtX(v){return v.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2})+'×';}
+function lM(v){return nz1(v/1e6).toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});}
+function lK(v){let n=Math.round(v/1000);if(n===0)n=0;return n.toLocaleString(loc());}
+function tr(o){return o[lang]||o.pt;}
+function scName(){return tr({pt:{base:'Base / Realista',adv:'Adverso',fav:'Favorável'},en:{base:'Base / Realistic',adv:'Adverse',fav:'Favorable'},es:{base:'Base / Realista',adv:'Adverso',fav:'Favorable'}}[lang])[state.scenario];}
+
+/* ================= SVG ================= */
+const NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function svgBox(host,vw,vh){host.innerHTML='';const s=el('svg',{viewBox:`0 0 ${vw} ${vh}`,preserveAspectRatio:'xMidYMid meet'});
+  if(MOBILE){s.setAttribute('width',Math.round(vw*0.86));s.setAttribute('height',Math.round(vh*0.86));s.setAttribute('style','display:block');}
+  else{s.setAttribute('width','100%');s.setAttribute('height','100%');}
+  host.appendChild(s);return s;}
+
+/* ================= KPIs ================= */
+function renderKPIs(){const c=calc(state.lot,state.pace);
+  document.getElementById('kpiGrid').innerHTML=[
+    {cls:'teal',lab:{pt:'Valor da empresa (DCF)',en:'Enterprise value (DCF)',es:'Valor de la empresa (DCF)'},num:fmtM(c.ev),sub:{pt:'WACC 15% · g 5,5%',en:'WACC 15% · g 5.5%',es:'WACC 15% · g 5,5%'},subc:''},
+    {cls:'green',lab:{pt:'Resultado líquido em 2030',en:'Net result in 2030',es:'Resultado neto en 2030'},num:fmtM(c.net30),sub:{pt:'último ano projetado',en:'final projected year',es:'último año proyectado'},subc:c.net30>=0?'pos':'neg'},
+    {cls:'',lab:{pt:'Caixa livre acumulado 2030',en:'Cumulative free cash 2030',es:'Caja libre acumulada 2030'},num:fmtM(c.cum30),sub:{pt:'capital devolvido aos sócios',en:'capital returned to partners',es:'capital devuelto a los socios'},subc:c.cum30>=0?'pos':'neg'},
+    {cls:'terra',lab:{pt:'Vale de caixa (pico de investimento)',en:'Cash trough (peak funding)',es:'Valle de caja (pico de inversión)'},num:fmtM(c.trough),sub:{pt:'necessidade máxima de aporte',en:'maximum funding need',es:'necesidad máxima de aporte'},subc:'neg'}
+  ].map(k=>`<div class="kpi ${k.cls}"><div class="lab">${tr(k.lab)}</div><div class="num">${k.num}</div><div class="sub ${k.subc}">${tr(k.sub)}</div></div>`).join('');
+}
+/* ================= BUSINESS MODEL ================= */
+function renderBM(){const items=[
+  {c:'--eb',tag:'EB',name:{pt:'Eventos próprios — porte Barretos',en:'Own events — Barretos-scale',es:'Eventos propios — escala Barretos'},desc:{pt:'Grandes eventos autorais de alto ticket em ingressos e patrocínios. Margem de contribuição de referência de R$ 300 mil por evento-equivalente.',en:'Large flagship high-ticket events on tickets and sponsorship. Reference contribution margin of R$ 300k per equivalent-event.',es:'Grandes eventos propios de alto ticket en entradas y patrocinios. Margen de contribución de referencia de R$ 300 mil por evento-equivalente.'},mv:'R$ 300k',ml:{pt:'contrib. / evento-base',en:'contrib. / base-event',es:'contrib. / evento-base'}},
+  {c:'--err',tag:'ERR',name:{pt:'Grande porte — Rock in Rio',en:'Mega events — Rock in Rio',es:'Gran escala — Rock in Rio'},desc:{pt:'Projetos de escala máxima, poucos por ano, com contribuição de referência de R$ 800 mil cada — alavancagem de marca e relações.',en:'Maximum-scale projects, few per year, with a reference contribution of R$ 800k each — brand and relationship leverage.',es:'Proyectos de escala máxima, pocos por año, con contribución de referencia de R$ 800 mil cada uno — apalancamiento de marca y relaciones.'},mv:'R$ 800k',ml:{pt:'contrib. / evento-base',en:'contrib. / base-event',es:'contrib. / evento-base'}},
+  {c:'--eg',tag:'EG',name:{pt:'Camarotes fixos — modelo Grêmio',en:'Fixed suites — Grêmio model',es:'Palcos fijos — modelo Grêmio'},desc:{pt:'Receita recorrente e previsível de camarotes fixos, R$ 500 mil de contribuição anual por unidade — o motor de valor de longo prazo.',en:'Recurring, predictable revenue from fixed suites, R$ 500k annual contribution per unit — the long-term value engine.',es:'Ingresos recurrentes y previsibles de palcos fijos, R$ 500 mil de contribución anual por unidad — el motor de valor de largo plazo.'},mv:'R$ 500k',ml:{pt:'contrib. anual / unidade',en:'annual contrib. / unit',es:'contrib. anual / unidad'}},
+  {c:'--rep',tag:'BH-AG',name:{pt:'Projetos representados',en:'Represented projects',es:'Proyectos representados'},desc:{pt:'Comissão média de 7% sobre o faturamento de grandes projetos representados (Champions, Qatar, BTS) — receita leve em capital.',en:'Average 7% commission on the revenue of large represented projects (Champions, Qatar, BTS) — capital-light revenue.',es:'Comisión promedio del 7% sobre la facturación de grandes proyectos representados (Champions, Qatar, BTS) — ingresos livianos en capital.'},mv:'7%',ml:{pt:'comissão média',en:'average commission',es:'comisión promedio'}}];
+  document.getElementById('bmGrid').innerHTML=items.map(i=>`<div class="bm"><span class="tag" style="background:var(${i.c})">${i.tag}</span><h3>${tr(i.name)}</h3><p>${tr(i.desc)}</p><div class="metric"><div class="mv">${i.mv}</div><div class="ml">${tr(i.ml)}</div></div></div>`).join('');
+}
+/* ================= REVENUE ================= */
+let revProgress=1;
+function renderRev(){const c=calc(state.lot,state.pace);const host=document.getElementById('revChart');
+  const W=1040,H=440,mL=56,mR=16,mT=16,mB=44;const s=svgBox(host,W,H);
+  const parts=[['EG',c.parts.EG,'--eg'],['ERR',c.parts.ERR,'--err'],['EB',c.parts.EB,'--eb'],['rep',c.parts.rep,'--rep']];
+  const totals=c.ctot;const maxV=Math.max(...totals,1)*1.1;const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const step=(x1-x0)/P.length,bw=step*0.6;
+  for(let k=0;k<=4;k++){const gy=y0-(y0-y1)*k/4;s.appendChild(el('line',{class:'grid',x1:x0,x2:x1,y1:gy,y2:gy}));
+    const tl=el('text',{class:'axlab',x:x0-8,y:gy+4,'text-anchor':'end'});tl.textContent=lM(maxV*k/4);s.appendChild(tl);}
+  P.forEach((p,i)=>{const cx=x0+step*i+step/2;let acc=0;const vis=Math.min(1,Math.max(0,(revProgress*P.length)-i));
+    parts.forEach(([key,arr,cv])=>{const v=arr[i];if(v<=0)return;const h=(v/maxV)*(y0-y1)*vis;const ry=y0-acc-h;
+      s.appendChild(el('rect',{x:cx-bw/2,y:ry,width:bw,height:Math.max(0,h),fill:`var(${cv})`,rx:2}));
+      if(vis>0.97&&h>=15&&v>=50000){const sl=el('text',{class:'slab',x:cx,y:ry+h/2+3,'text-anchor':'middle'});sl.textContent=lM(v);s.appendChild(sl);}acc+=h;});
+    if(vis>0.97&&totals[i]>=50000){const t=el('text',{class:'vlab',x:cx,y:y0-acc-6,'text-anchor':'middle',style:'font-size:11px;font-weight:700'});t.textContent=lM(totals[i]);s.appendChild(t);}
+    const xl=el('text',{class:'axlab',x:cx,y:y0+18,'text-anchor':'middle'});xl.textContent=p;s.appendChild(xl);});
+  s.appendChild(el('line',{x1:x0,x2:x1,y1:y0,y2:y0,class:'zeroline'}));
+  const lg=[['--eb',{pt:'Eventos Barretos (EB)',en:'Barretos events (EB)',es:'Eventos Barretos (EB)'}],['--err',{pt:'Rock in Rio (ERR)',en:'Rock in Rio (ERR)',es:'Rock in Rio (ERR)'}],['--eg',{pt:'Camarotes fixos (EG)',en:'Fixed suites (EG)',es:'Palcos fijos (EG)'}],['--rep',{pt:'Representados',en:'Represented',es:'Representados'}]];
+  document.getElementById('revLegend').innerHTML=lg.map(l=>`<span class="li"><span class="sw" style="background:var(${l[0]})"></span>${tr(l[1])}</span>`).join('');
+}
+function playRev(){revProgress=0;const t0=performance.now(),dur=2600;(function st(now){revProgress=Math.min(1,(now-t0)/dur);renderRev();if(revProgress<1)requestAnimationFrame(st);})(t0);}
+/* ================= WATERFALL (annual) ================= */
+let wfIdx=4,wfProg=1;
+function aggYear(arr,idxs){return idxs.reduce((a,i)=>a+arr[i],0);}
+function renderWF(){const c=calc(state.lot,state.pace);const[yr,idxs]=WFYEARS[wfIdx];
+  const contrib=aggYear(c.ctot,idxs),opex=aggYear(D.opex,idxs),nopat=aggYear(c.nopat,idxs),juros=aggYear(D.juros,idxs),net=aggYear(c.net,idxs);
+  const steps=[{lab:{pt:'Contribuição',en:'Contribution',es:'Contribución'},val:contrib,type:'abs',col:'--gold'},
+    {lab:{pt:'OPEX',en:'OPEX',es:'OPEX'},val:opex,type:'delta',col:'--terra'},{lab:{pt:'NOPAT',en:'NOPAT',es:'NOPAT'},val:nopat,type:'abs',col:'--teal'},
+    {lab:{pt:'Desp. financ.',en:'Fin. expense',es:'Gasto financ.'},val:juros,type:'delta',col:'--terra'},
+    {lab:{pt:'Result. líquido',en:'Net result',es:'Result. neto'},val:net,type:'abs',col:net>=0?'--green':'--red'}];
+  const host=document.getElementById('wfChart');const W=1040,H=440,mL=60,mR=16,mT=28,mB=52;const s=svgBox(host,W,H);
+  const maxV=Math.max(contrib,nopat,net,0),minV=Math.min(nopat,net,0);const pad=(maxV-minV)*0.16||1,hi=maxV+pad,lo=minV-pad;
+  const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);const zy=Y(0);
+  s.appendChild(el('line',{x1:x0,x2:x1,y1:zy,y2:zy,class:'zeroline'}));
+  const n=steps.length,step=(x1-x0)/n,bw=step*0.5;let running=0;
+  steps.forEach((st,k)=>{const cx=x0+step*k+step/2;let top,bot;
+    if(st.type==='abs'){top=Y(Math.max(0,st.val));bot=Y(Math.min(0,st.val));running=st.val;}
+    else{const from=running,to=running+st.val;top=Y(Math.max(from,to));bot=Y(Math.min(from,to));running=to;}
+    const h=(bot-top)*wfProg;
+    s.appendChild(el('rect',{x:cx-bw/2,y:top,width:bw,height:Math.max(1,h),fill:`var(${st.col})`,rx:2,opacity:.94}));
+    if(k<n-1){const ny=Y(running);s.appendChild(el('line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:'#cbc3b5','stroke-dasharray':'3 3','stroke-width':1}));}
+    if(wfProg>0.9){const t=el('text',{class:'vlab',x:cx,y:(st.val>=0?top-8:bot+16),'text-anchor':'middle',style:'font-size:11px;font-weight:700'});t.textContent=(st.val>=0&&st.type==='delta'?'+':'')+lK(st.val);s.appendChild(t);}
+    const xl=el('text',{class:'axlab',x:cx,y:y0+20,'text-anchor':'middle',style:'font-weight:600'});xl.textContent=tr(st.lab);s.appendChild(xl);});
+  const tt=el('text',{x:x1,y:y1+2,'text-anchor':'end',fill:'var(--muted)',style:'font-size:13px;font-weight:600;font-family:var(--sans)'});tt.textContent=yr+' · R$ mil';s.appendChild(tt);
+}
+function playWF(){wfProg=0;const t0=performance.now(),dur=1000;(function st(now){wfProg=Math.min(1,(now-t0)/dur);renderWF();if(wfProg<1)requestAnimationFrame(st);})(t0);}
+function buildWFseg(){const seg=document.getElementById('wfYearSeg');
+  seg.innerHTML=WFYEARS.map(([yr],i)=>`<button data-i2="${i}" class="${i===wfIdx?'on':''}" data-year="1">${yr}</button>`).join('');
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{wfIdx=+b.dataset.i2;buildWFseg();playWF();});}
+/* ================= CASH ================= */
+let cashProg=1;
+function renderCash(){const c=calc(state.lot,state.pace);const host=document.getElementById('cashChart');
+  const W=1040,H=440,mL=64,mR=18,mT=20,mB=44;const s=svgBox(host,W,H);const fcf=c.fcf,cum=c.cum;
+  const maxV=Math.max(...fcf,...cum,0),minV=Math.min(...fcf,...cum,0);const pad=(maxV-minV)*0.12,hi=maxV+pad,lo=minV-pad;
+  const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);const step=(x1-x0)/P.length,bw=step*0.38;
+  for(let k=0;k<=4;k++){const gv=lo+(hi-lo)*k/4,gy=Y(gv);s.appendChild(el('line',{class:'grid',x1:x0,x2:x1,y1:gy,y2:gy}));
+    const tl=el('text',{class:'axlab',x:x0-8,y:gy+4,'text-anchor':'end'});tl.textContent=lM(gv);s.appendChild(tl);}
+  const zy=Y(0);s.appendChild(el('line',{x1:x0,x2:x1,y1:zy,y2:zy,class:'zeroline'}));
+  const shown=Math.round(P.length*cashProg);
+  P.forEach((p,i)=>{const cx=x0+step*i+step/2;if(i<shown){const v=fcf[i],yv=Y(v);
+      s.appendChild(el('rect',{x:cx-bw/2,y:Math.min(zy,yv),width:bw,height:Math.abs(yv-zy),fill:'var(--gold)',rx:2,opacity:.85}));
+      const t=el('text',{x:cx-bw/2-3,y:v>=0?yv-4:yv+12,'text-anchor':'middle',style:'font-size:9px;fill:var(--gold-d);font-weight:600;font-family:var(--sans)'});t.textContent=lM(v);s.appendChild(t);}
+    const xl=el('text',{class:'axlab',x:cx,y:y0+18,'text-anchor':'middle'});xl.textContent=p;s.appendChild(xl);});
+  let dp='';for(let i=0;i<shown;i++){const cx=x0+step*i+step/2,cy=Y(cum[i]);dp+=(i===0?'M':'L')+cx+' '+cy+' ';}
+  if(dp)s.appendChild(el('path',{d:dp,fill:'none',stroke:'var(--teal)','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  for(let i=0;i<shown;i++){const cx=x0+step*i+step/2,cy=Y(cum[i]);s.appendChild(el('circle',{cx,cy,r:4,fill:'#fff',stroke:'var(--teal)','stroke-width':2.5}));
+    const t=el('text',{class:'vlab',x:cx+bw/2+2,y:cy-7,'text-anchor':'middle',style:'font-size:9.5px;fill:var(--teal);font-weight:700'});t.textContent=lM(cum[i]);s.appendChild(t);}
+}
+function playCash(){cashProg=0;const t0=performance.now(),dur=2600;(function st(now){cashProg=Math.min(1,(now-t0)/dur);renderCash();if(cashProg<1)requestAnimationFrame(st);})(t0);}
+/* ================= HEADCOUNT ================= */
+function renderHC(){const host=document.getElementById('hcChart');const W=1040,H=440,mL=46,mR=20,mT=24,mB=46;const s=svgBox(host,W,H);
+  const hc=D.headcount;const maxV=Math.max(...hc,1)*1.18;const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const step=(x1-x0)/P.length;const Y=v=>y0-v/maxV*(y0-y1);
+  for(let k=0;k<=4;k++){const gy=y0-(y0-y1)*k/4;s.appendChild(el('line',{class:'grid',x1:x0,x2:x1,y1:gy,y2:gy}));
+    const tl=el('text',{class:'axlab',x:x0-8,y:gy+4,'text-anchor':'end'});tl.textContent=Math.round(maxV*k/4);s.appendChild(tl);}
+  let dp='',ap='';P.forEach((p,i)=>{const cx=x0+step*i+step/2,cy=Y(hc[i]);dp+=(i===0?'M':'L')+cx+' '+cy+' ';ap+=(i===0?('M'+cx+' '+y0+' L'):'L')+cx+' '+cy+' ';
+    const xl=el('text',{class:'axlab',x:cx,y:y0+18,'text-anchor':'middle'});xl.textContent=p;s.appendChild(xl);});
+  ap+='L'+(x0+step*(P.length-1)+step/2)+' '+y0+' Z';
+  s.appendChild(el('path',{d:ap,fill:'var(--teal)',opacity:.08}));
+  s.appendChild(el('path',{d:dp,fill:'none',stroke:'var(--teal)','stroke-width':2.8,'stroke-linejoin':'round'}));
+  P.forEach((p,i)=>{const cx=x0+step*i+step/2,cy=Y(hc[i]);s.appendChild(el('circle',{cx,cy,r:4.5,fill:'#fff',stroke:'var(--teal)','stroke-width':2.5}));
+    const t=el('text',{class:'vlab',x:cx,y:cy-11,'text-anchor':'middle',style:'font-size:12px;font-weight:700;fill:var(--teal)'});t.textContent=hc[i];s.appendChild(t);});
+}
+/* ================= CAPEX (annual, single axis) ================= */
+function renderCapex(){const host=document.getElementById('capexChart');const W=1040,H=440,mL=58,mR=20,mT=24,mB=64;const s=svgBox(host,W,H);
+  const preA=WFYEARS.map(([yr,ix])=>-ix.reduce((a,i)=>a+D.capexPre[i],0));
+  const camA=WFYEARS.map(([yr,ix])=>-ix.reduce((a,i)=>a+D.capexCam[i],0));
+  const yrs=WFYEARS.map(([yr])=>yr);const totals=yrs.map((_,i)=>preA[i]+camA[i]);
+  const cum=[];let s2=0;totals.forEach(v=>{s2+=v;cum.push(s2)});
+  const maxV=Math.max(...totals,1)*1.18;
+  const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const step=(x1-x0)/yrs.length,bw=step*0.5;const Y=v=>y0-v/maxV*(y0-y1);
+  for(let k=0;k<=4;k++){const gy=y0-(y0-y1)*k/4;s.appendChild(el('line',{class:'grid',x1:x0,x2:x1,y1:gy,y2:gy}));
+    const tl=el('text',{class:'axlab',x:x0-8,y:gy+4,'text-anchor':'end'});tl.textContent=lM(maxV*k/4);s.appendChild(tl);}
+  yrs.forEach((yr,i)=>{const cx=x0+step*i+step/2;let acc=0;
+    [['cam',camA[i],'--eg'],['pre',preA[i],'--gold']].forEach(([k,v,cv])=>{if(v<=0)return;const h=v/maxV*(y0-y1);const ry=y0-acc-h;
+      s.appendChild(el('rect',{x:cx-bw/2,y:ry,width:bw,height:h,fill:`var(${cv})`,rx:2,opacity:.94}));
+      if(h>=15){const sl=el('text',{class:'slab',x:cx,y:ry+h/2+3.5,'text-anchor':'middle'});sl.textContent=lK(v);s.appendChild(sl);}acc+=h;});
+    const t=el('text',{class:'vlab',x:cx,y:y0-acc-7,'text-anchor':'middle',style:'font-size:12px;font-weight:700;fill:var(--ink)'});t.textContent=lK(totals[i]);s.appendChild(t);
+    const xl=el('text',{class:'axlab',x:cx,y:y0+20,'text-anchor':'middle',style:'font-weight:700;font-size:12px;fill:var(--ink2)'});xl.textContent=yr;s.appendChild(xl);
+    const cl=el('text',{class:'axlab',x:cx,y:y0+38,'text-anchor':'middle',style:'font-size:10.5px'});cl.textContent=tr({pt:'acum. ',en:'cum. ',es:'acum. '})+lM(cum[i])+' MM';s.appendChild(cl);});
+  s.appendChild(el('line',{x1:x0,x2:x1,y1:y0,y2:y0,class:'zeroline'}));
+  document.getElementById('capexLegend').innerHTML=
+    `<span class="li"><span class="sw" style="background:var(--eg)"></span>${tr({pt:'Novos camarotes (motor recorrente)',en:'New suites (recurring engine)',es:'Nuevos palcos (motor recurrente)'})}</span>`+
+    `<span class="li"><span class="sw" style="background:var(--gold)"></span>${tr({pt:'Pré-operacional + equipamentos',en:'Pre-operational + equipment',es:'Preoperativo + equipos'})}</span>`+
+    `<span class="li" style="color:var(--muted)">${tr({pt:'valores por ano em R$ mil · acumulado em R$ MM',en:'annual values in R$ thousand · cumulative in R$ MM',es:'valores por año en R$ mil · acumulado en R$ MM'})}</span>`;
+}
+/* ================= SIMULATOR ================= */
+function renderSimChart(){const c=calc(state.lot,state.pace);const host=document.getElementById('simChart');
+  const W=780,H=300,mL=48,mR=14,mT=16,mB=38;const s=svgBox(host,W,H);const net=c.net;
+  const maxV=Math.max(...net,0),minV=Math.min(...net,0);const pad=(maxV-minV)*0.16,hi=maxV+pad,lo=minV-pad;
+  const x0=mL,x1=W-mR,y0=H-mB,y1=mT;const Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);const step=(x1-x0)/P.length,bw=step*0.56;const zy=Y(0);
+  s.appendChild(el('line',{x1:x0,x2:x1,y1:zy,y2:zy,class:'zeroline'}));
+  for(let k=0;k<=3;k++){const gv=lo+(hi-lo)*k/3,gy=Y(gv);s.appendChild(el('line',{class:'grid',x1:x0,x2:x1,y1:gy,y2:gy}));
+    const tl=el('text',{class:'axlab',x:x0-8,y:gy+4,'text-anchor':'end'});tl.textContent=lM(gv);s.appendChild(tl);}
+  P.forEach((p,i)=>{const cx=x0+step*i+step/2,v=net[i],yv=Y(v);
+    s.appendChild(el('rect',{x:cx-bw/2,y:Math.min(zy,yv),width:bw,height:Math.abs(yv-zy),fill:v>=0?'var(--green)':'var(--red)',rx:2,opacity:.9}));
+    const t=el('text',{x:cx,y:v>=0?yv-3:yv+11,'text-anchor':'middle',style:'font-size:8.5px;font-weight:600;font-family:var(--sans);fill:var(--ink2)'});t.textContent=lM(v);s.appendChild(t);
+    const xl=el('text',{class:'axlab',x:cx,y:y0+15,'text-anchor':'middle',style:'font-size:9px'});xl.textContent=p;s.appendChild(xl);});
+}
+function renderSim(){const c=calc(state.lot,state.pace);
+  document.getElementById('lotVal').textContent=fmtX(state.lot);document.getElementById('paceVal').textContent=fmtX(state.pace);
+  document.getElementById('lotRange').value=state.lot;document.getElementById('paceRange').value=state.pace;
+  const setV=(id,v,color)=>{const e=document.getElementById(id);e.textContent=v;if(color)e.style.color=color;};
+  setV('simNet',fmtM(c.net30),c.net30>=0?'var(--green)':'var(--red)');setV('simCum',fmtM(c.cum30),c.cum30>=0?'var(--green)':'var(--red)');
+  setV('simTrough',fmtM(c.trough),'var(--red)');setV('simBE',c.be==='—'?tr({pt:'não atinge',en:'not reached',es:'no alcanza'}):c.be,c.be==='—'?'var(--red)':'var(--ink)');
+  document.getElementById('simEV').textContent=fmtM(c.ev);
+  const d=(c.ev-BASE.ev)/BASE.ev*100;const dd=document.getElementById('simEVdelta');dd.className='ev-delta '+(d>=0?'up':'down');
+  dd.textContent=(d>=0?'▲ +':'▼ ')+d.toFixed(0)+'% '+tr({pt:'vs. base',en:'vs. base',es:'vs. base'});
+  renderSimChart();syncScenarioUI();
+}
+function syncScenarioUI(){document.querySelectorAll('#topScSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sc===state.scenario));}
+function classifyScenario(){if(Math.abs(state.lot-1)<1e-9&&Math.abs(state.pace-1)<1e-9)state.scenario='base';else if(state.lot<1||state.pace<1)state.scenario='adv';else state.scenario='fav';}
+function applyScenario(sc){state.scenario=sc;const[l,p]=SCPRESET[sc];state.lot=l;state.pace=p;refreshAll();}
+function onSlider(){state.lot=+document.getElementById('lotRange').value;state.pace=+document.getElementById('paceRange').value;classifyScenario();refreshAll();}
+/* ================= VALUATION ================= */
+function renderVal(){const c=calc(state.lot,state.pace);const pFlow=Math.max(0,c.pvSum),pTerm=Math.max(0,c.term),tot=pFlow+pTerm;const fFlow=tot>0?pFlow/tot:0;
+  const host=document.getElementById('donut');const R=78,r=50,cx=95,cy=95;const s=svgBox(host,190,190);
+  host.querySelector('svg').setAttribute('width','190');host.querySelector('svg').setAttribute('height','190');
+  function arc(a0,a1){const p0=[cx+R*Math.cos(a0),cy+R*Math.sin(a0)],p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],q0=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)],q1=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)];const large=(a1-a0)>Math.PI?1:0;return `M${p0} A${R} ${R} 0 ${large} 1 ${p1} L${q0} A${r} ${r} 0 ${large} 0 ${q1} Z`;}
+  const a0=-Math.PI/2,aMid=a0+fFlow*2*Math.PI,aEnd=a0+2*Math.PI;
+  s.appendChild(el('path',{d:arc(a0,aMid),fill:'var(--gold)'}));s.appendChild(el('path',{d:arc(aMid,aEnd),fill:'var(--teal)'}));
+  const ctr=el('text',{x:cx,y:cy-2,'text-anchor':'middle',fill:'var(--ink)',style:'font-family:var(--serif);font-size:22px'});ctr.textContent=lM(c.ev);s.appendChild(ctr);
+  const ctr2=el('text',{x:cx,y:cy+15,'text-anchor':'middle',fill:'var(--muted)',style:'font-size:11px;font-weight:600'});ctr2.textContent='R$ MM · EV';s.appendChild(ctr2);
+  const rows=[[{pt:'VP dos fluxos 2026–2030',en:'PV of flows 2026–2030',es:'VP de los flujos 2026–2030'},fmtM(c.pvSum),''],[{pt:'(+) VP do valor terminal',en:'(+) PV of terminal value',es:'(+) VP del valor terminal'},fmtM(c.term),''],[{pt:'Enterprise Value',en:'Enterprise Value',es:'Enterprise Value'},fmtM(c.ev),'tot']];
+  document.getElementById('valRows').innerHTML=rows.map(r=>`<div class="vrow ${r[2]}"><span class="rl">${tr(r[0])}</span><span class="rv">${r[1]}</span></div>`).join('')
+   +`<div style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55">${tr({pt:(100*fFlow).toFixed(0)+'% do valor vem de fluxos explícitos e '+(100*(1-fFlow)).toFixed(0)+'% da perpetuidade — sustentado pela receita recorrente de camarotes.',en:(100*fFlow).toFixed(0)+'% of value comes from explicit flows and '+(100*(1-fFlow)).toFixed(0)+'% from perpetuity — underpinned by recurring suite revenue.',es:(100*fFlow).toFixed(0)+'% del valor viene de flujos explícitos y '+(100*(1-fFlow)).toFixed(0)+'% de la perpetuidad — sostenido por los ingresos recurrentes de palcos.'})}</div>`;
+}
+/* ================= i18n ================= */
+function applyLang(){document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.getAttribute('data-i');if(T[lang][k]!==undefined)e.textContent=T[lang][k];});}
+function setLang(l){lang=l;
+  document.querySelectorAll('#topLang button, #langChoose button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  applyLang();buildWFseg();if(!document.getElementById('chooser').classList.contains('hide'))buildChooser();refreshAll();}
+/* ================= REFRESH ================= */
+function refreshAll(){renderKPIs();renderBM();renderRev();renderWF();renderCash();renderHC();renderCapex();renderSim();renderVal();
+  const cov=calc(state.lot,state.pace);document.getElementById('cov-ev').textContent=fmtM(cov.ev);document.getElementById('cov-be').textContent=cov.be==='—'?'—':cov.be;}
+/* ================= CHOOSER ================= */
+function buildChooser(){const el2=document.getElementById('scCards');
+  const meta={adv:{cls:'adv',badge:{pt:'Conservador',en:'Conservative',es:'Conservador'},name:{pt:'Adverso',en:'Adverse',es:'Adverso'},desc:{pt:'Ocupação a 75% da base. Testa a resiliência do plano num cenário de menor conversão de vendas.',en:'Occupancy at 75% of base. Tests plan resilience under weaker sales conversion.',es:'Ocupación al 75% de la base. Prueba la resiliencia del plan con menor conversión de ventas.'}},
+    base:{cls:'base',badge:{pt:'Recomendado',en:'Recommended',es:'Recomendado'},name:{pt:'Base / Realista',en:'Base / Realistic',es:'Base / Realista'},desc:{pt:'Premissas centrais da planilha. Execução conforme metas de ocupação e ritmo de portfólio.',en:'Central assumptions from the model. Execution in line with occupancy and portfolio targets.',es:'Premisas centrales de la planilla. Ejecución conforme a metas de ocupación y ritmo de portafolio.'}},
+    fav:{cls:'fav',badge:{pt:'Otimista',en:'Optimistic',es:'Optimista'},name:{pt:'Favorável',en:'Favorable',es:'Favorable'},desc:{pt:'Ocupação a 115% da base. Captura o potencial de alta com forte demanda e execução.',en:'Occupancy at 115% of base. Captures the upside with strong demand and execution.',es:'Ocupación al 115% de la base. Captura el potencial alcista con fuerte demanda y ejecución.'}}};
+  el2.innerHTML=['adv','base','fav'].map(sc=>{const m=meta[sc];const c=calc(...SCPRESET[sc]);
+    return `<div class="sc-card ${m.cls} ${sc===state.chosen?'sel':''}" data-sc="${sc}">${sc==='base'?`<div class="rec">${tr(m.badge)}</div>`:''}
+      <span class="badge">${tr(m.badge)}</span><h3>${tr(m.name)}</h3><p>${tr(m.desc)}</p>
+      <div class="ev">${fmtM(c.ev)}</div><div class="evl">${tr({pt:'Enterprise Value estimado',en:'Estimated enterprise value',es:'Enterprise Value estimado'})}</div></div>`;}).join('');
+  el2.querySelectorAll('.sc-card').forEach(card=>card.onclick=()=>{el2.querySelectorAll('.sc-card').forEach(x=>x.classList.remove('sel'));card.classList.add('sel');state.chosen=card.dataset.sc;});
+}
+function enterDeck(){applyScenario(state.chosen||'base');
+  document.getElementById('chooser').classList.add('hide');
+  document.getElementById('topbar').style.display='flex';document.getElementById('nav').style.display='flex';if(!MOBILE)document.getElementById('hint').style.display='block';
+  go(0);}
+/* ================= NAV ================= */
+const slides=[...document.querySelectorAll('.slide')];let cur=0;const dotsC=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);dotsC.appendChild(d);});
+function go(i){if(i<0||i>=slides.length)return;slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');slides[cur].scrollTop=0;
+  [...dotsC.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  document.getElementById('pageno').textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+  const id=slides[cur].id;if(id==='s-rev')playRev();if(id==='s-cash')playCash();if(id==='s-wf')playWF();}
+document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{if(!document.getElementById('gate').classList.contains('hide')||!document.getElementById('chooser').classList.contains('hide'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  else if(e.key.toLowerCase()==='l')setLang(lang==='pt'?'en':lang==='en'?'es':'pt');});
+/* swipe navigation (mobile) */
+let tsX=null,tsY=null,tScroll=false;
+const slidesEl=document.getElementById('slides');
+slidesEl.addEventListener('touchstart',e=>{const t=e.touches[0];tsX=t.clientX;tsY=t.clientY;tScroll=!!(e.target&&e.target.closest&&e.target.closest('.chart-host'));},{passive:true});
+slidesEl.addEventListener('touchend',e=>{if(tsX==null||tScroll){tsX=null;return;}const t=e.changedTouches[0];const dx=t.clientX-tsX,dy=t.clientY-tsY;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0)go(cur+1);else go(cur-1);}tsX=null;},{passive:true});
+/* re-render on viewport change */
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);if(m!==MOBILE){MOBILE=m;refreshAll();}},200);});
+/* ================= WIRING ================= */
+document.querySelectorAll('#topLang button, #langChoose button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('#topScSeg button').forEach(b=>b.onclick=()=>applyScenario(b.dataset.sc));
+document.getElementById('playRev').onclick=playRev;document.getElementById('playCash').onclick=playCash;
+document.getElementById('lotRange').oninput=onSlider;document.getElementById('paceRange').oninput=onSlider;
+document.getElementById('enterBtn').onclick=enterDeck;
+/* ================= GATE ================= */
+const pins=[...document.querySelectorAll('.pin input')];
+pins.forEach((inp,idx)=>{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^0-9]/g,'');if(inp.value&&idx<3)pins[idx+1].focus();checkPin();});
+  inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&idx>0)pins[idx-1].focus();if(e.key==='Enter')checkPin(true);});});
+function checkPin(force){const code=pins.map(p=>p.value).join('');
+  if(code.length===4){if(code==='1234'){document.getElementById('gate').classList.add('hide');document.getElementById('chooser').classList.remove('hide');buildChooser();}
+    else{document.getElementById('gateErr').classList.add('on');pins.forEach(p=>p.value='');pins[0].focus();}}
+  else if(force){document.getElementById('gateErr').classList.add('on');}}
+/* ================= BRAND LOGO (vetor oficial Beyond) ================= */
+const LOGO_GOLD="M 396.390625 11.089844 L 353.78125 57.421875 L 337.839844 41.253906 L 367.078125 11.089844 Z M 396.390625 11.089844";
+const LOGO_BLACK="M 256.90625 11.089844 L 304.59375 59.546875 L 163.234375 59.546875 L 163.234375 30.566406 L 242.546875 30.566406 L 242.546875 11.089844 L 137.464844 11.089844 L 137.464844 129.710938 L 242.546875 129.710938 L 242.546875 110.570312 L 163.234375 110.570312 L 163.234375 78.722656 L 163.421875 78.53125 L 304.902344 78.53125 L 256.90625 129.710938 L 287.351562 129.710938 L 343.261719 69.394531 L 287.582031 11.089844 Z M 711.617188 11.074219 L 656.710938 11.074219 L 656.710938 129.71875 L 711.460938 129.71875 C 751.285156 129.71875 778.570312 107.519531 778.570312 70.574219 C 778.570312 33.117188 751.617188 11.074219 711.617188 11.074219 M 710.613281 110.398438 L 682.480469 110.398438 L 682.480469 30.753906 L 710.613281 30.753906 C 736.535156 30.753906 752.132812 44.472656 752.132812 70.730469 C 752.132812 96.679688 736.535156 110.398438 710.613281 110.398438 M 620.253906 97.863281 L 588.394531 54.464844 L 556.203125 11.074219 L 526.527344 11.074219 L 526.527344 129.71875 L 549.574219 129.71875 L 549.421875 86.507812 L 549.085938 43.445312 L 580.945312 86.507812 L 613.136719 129.71875 L 642.785156 129.71875 L 642.785156 11.074219 L 619.917969 11.074219 Z M 448.039062 8.527344 C 408.910156 8.527344 380.777344 31.601562 380.777344 70.394531 C 380.777344 109.21875 408.910156 132.265625 448.039062 132.265625 C 487.039062 132.265625 514.992188 109.21875 514.992188 70.394531 C 514.992188 31.601562 487.039062 8.527344 448.039062 8.527344 M 448.039062 112.609375 C 423.988281 112.609375 407.210938 97.015625 407.210938 70.394531 C 407.210938 43.804688 423.988281 28.210938 448.039062 28.210938 C 471.933594 28.210938 488.554688 43.804688 488.554688 70.394531 C 488.554688 97.015625 471.933594 112.609375 448.039062 112.609375 M 106.277344 68.882812 C 117.457031 63.613281 123.542969 54.3125 123.542969 42.597656 C 123.542969 23.277344 108.128906 11.074219 82.539062 11.074219 L 8.492188 11.074219 L 8.492188 129.71875 L 85.082031 129.71875 C 111.367188 129.71875 126.78125 117 126.78125 97.011719 C 126.78125 83.113281 119.328125 73.453125 106.277344 68.882812 M 34.082031 30.394531 L 80.84375 30.394531 C 91.6875 30.394531 98.132812 35.660156 98.132812 45.140625 C 98.132812 54.980469 91.6875 60.070312 80.84375 60.070312 L 34.082031 60.070312 Z M 83.050781 110.734375 L 34.082031 110.734375 L 34.082031 79.054688 L 83.050781 79.054688 C 94.589844 79.054688 101.34375 84.964844 101.34375 94.984375 C 101.34375 105.132812 94.589844 110.734375 83.050781 110.734375";
+const LOGO_MARKUP=`<svg viewBox="0 0 788.031 140.896" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BEYOND"><path fill="#BAAE7B" d="${LOGO_GOLD}"/><path fill="#141414" d="${LOGO_BLACK}"/></svg>`;
+document.querySelectorAll('.brandmark').forEach(e=>{e.innerHTML=LOGO_MARKUP;});
+/* ================= INIT ================= */
+applyLang();buildWFseg();buildChooser();refreshAll();
+document.getElementById('progress').style.width=(1/slides.length*100)+'%';
+setTimeout(()=>{if(pins[0]&&!MOBILE)pins[0].focus();},200);
+</script>
+</body>
+</html>

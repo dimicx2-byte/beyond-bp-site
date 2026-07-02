@@ -1,0 +1,16 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+# Node / testes
+node_modules/
+package-lock.json
+package.json
+# Artefatos temporários
+_c_*.png
+_c_*.svg
+_v_*.png
+_v_*.svg
+*.log
+# Planilhas / fontes internas (não publicar dados brutos)
+*.xlsx
+*.ai

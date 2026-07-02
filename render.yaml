@@ -1,0 +1,12 @@
+# Render Blueprint — site estático (single-file HTML, sem build)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: beyond-business-plan
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: "noindex, nofollow"
